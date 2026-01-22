@@ -1,0 +1,17 @@
+/* Spinner */
+.spinner {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background: var(--slds-g-color-neutral-100-opacity-50);
+  z-index: 1506;
+}
+
+.spinner__i::before,
+.spinner__i::after,
+.spinner__i div::before,
+.spinner__i div::after {
+  background: var(--slds-g-color-palette-indigo-60);
+}

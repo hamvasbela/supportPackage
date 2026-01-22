@@ -1,0 +1,73 @@
+<template>
+    <template if:true={showSpinner}>
+        <c-ccp-spinner></c-ccp-spinner>
+    </template>
+
+    <div class="main-container main-layout-container">
+        <!-- Left Navigation -->
+        <div class="nav-container">
+            <c-ccp-nav
+                selected-item={selectedNav}
+                onnavigate={handleNavigate}
+                onrenew={renewContract}>
+            </c-ccp-nav>
+        </div>
+
+        <!-- Main Content Area -->
+        <div class="slds-is-relative content-container cust-scrollbar slds-p-around_medium">
+            <div if:true={isContractFetched} class="content-body">
+                <!-- Overview -->
+                <template if:true={isPage.overview}>
+                    <!-- Metrics Row -->
+                     <!-- <div class="slds-grid slds-gutters slds-m-bottom_medium">
+                        <template for:each={metrics} for:item="metric">
+                            <div key={metric.id} class="slds-col slds-size_1-of-4">
+                                <c-ccp-metric-card
+                                    title={metric.title}
+                                    value={metric.value}
+                                    icon={metric.icon}
+                                    variant={metric.variant}
+                                    trend={metric.trend}>
+                                </c-ccp-metric-card>
+                            </div>
+                        </template>
+                     </div> -->
+
+                     <!-- Charts & Details -->
+                    <c-ccp-contract-chart
+                        contract={contract}
+                        con-expired={conExpired}
+                        onrenewcontract={renewContract}>
+                    </c-ccp-contract-chart>
+                </template>
+
+                <!-- Case Management -->
+                <template if:true={isPage.caseList}>
+                    <c-ccp-case-manager
+                        contract={contract}
+                        con-expired={conExpired}
+                        onloading={loading}>
+                    </c-ccp-case-manager>
+                </template>
+
+                <!-- Dashboard -->
+                <template if:true={isPage.dashboard}>
+                    <c-ccp-contract-chart
+                        con-expired={conExpired}
+                        onrenewcontract={renewContract}>
+                    </c-ccp-contract-chart>
+                </template>
+
+                <!-- Contract -->
+                <template if:true={isPage.contract}>
+                    <c-ccp-contract
+                        contract={contract}
+                        con-expired={conExpired}
+                        onrenewcontract={renewContract}
+                        onloading={loading}>
+                    </c-ccp-contract>
+                </template>
+            </div>
+        </div>
+    </div>
+</template>

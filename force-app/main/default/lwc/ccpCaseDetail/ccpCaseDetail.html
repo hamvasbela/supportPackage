@@ -1,0 +1,288 @@
+<template>
+    <section class="slds-backdrop slds-modal slds-modal_large slds-fade-in-open" onkeydown={handleKeydown}
+        tabindex="-1" role="dialog">
+        <div class="slds-modal__container">
+            <div class="slds-is-relative slds-modal__content slds-p-around_large"
+                style="overflow-y: hidden; border-radius: 1rem;"
+                id="modal-content-id-1">
+                <template if:true={showSpinner}>
+                    <c-ccp-spinner></c-ccp-spinner>
+                </template>
+                <div class="slds-is-relative slds-text-heading_small" style="text-align: center; font-weight: 600">
+                    <div if:true={dcase}>{dcase.subject}</div>
+                    <div if:false={dcase}>Case Information</div>
+                    <lightning-button-icon icon-name="utility:close" class="slds-is-absolute"
+                        style="top: -0.25rem; right: 0" variant="bare" size="medium" alternative-text="Close"
+                        title="Close" onclick={cancel}></lightning-button-icon>
+                </div>
+                <template if:true={dcase}>
+                    <div class="slds-grid slds-m-vertical_x-large slds-wrap">
+                        <div class="slds-col slds-size_3-of-5 slds-p-right_large">
+                            <div
+                                class="slds-grid slds-grid_vertical-align-center slds-grid_align-spread slds-p-bottom_medium"
+                                style="width: 100%;">
+                                <div style="font-size: 1rem; font-weight: 500">Enquiries</div>
+                                <lightning-icon
+                                    icon-name="utility:refresh"
+                                    class="ccp-icon-btn"
+                                    alternative-text="Refresh"
+                                    title="Refresh"
+                                    size="x-small"
+                                    onclick={refreshChatbox}></lightning-icon>
+                            </div>
+
+                            <div class="slds-grid slds-grid_vertical" style="gap: 1.5rem">
+                                <div
+                                    class="cust-scrollbar slds-grid slds-grid_vertical slds-p-horizontal_x-small ccp-chatbox-ctn"
+                                    style="overflow: auto; max-height: 320px; gap: 0.75rem;">
+                                    <template if:true={clientCommM} for:each={clientCommM} for:item="cM">
+                                        <div key={cM.displayDate}
+                                            class="slds-grid slds-grid_vertical slds-m-vertical--small"
+                                            style="gap: 1rem;">
+                                            <div style="text-align: center; font-style: italic; font-size: 0.7rem">
+                                                {cM.displayDate}
+                                            </div>
+                                            <div class="slds-grid slds-grid_vertical slds-grid_vertical-reverse" style="gap: 0.75rem;">
+                                                <template if:true={cM.ccs} for:each={cM.ccs}
+                                                    for:item="cc">
+                                                    <div if:true={cc.isClient} key={cc.id} class="commQ">
+                                                        <c-ccp-chatbox client-communication={cc}
+                                                            tz={tz}></c-ccp-chatbox>
+                                                    </div>
+                                                    <div if:false={cc.isClient} key={cc.id} class="commA">
+                                                        <c-ccp-chatbox client-communication={cc}
+                                                            tz={tz}></c-ccp-chatbox>
+                                                    </div>
+                                                </template>
+                                            </div>
+                                        </div>
+                                    </template>
+                                </div>
+                                <div class="slds-grid slds-wrap">
+                                    <div
+                                        class="slds-col slds-size_1-of-1">
+                                        <!-- <lightning-textarea
+                                            name="question"
+                                            label="Question"
+                                            variant="label-hidden"
+                                            placeholder="Send an message..."
+                                            value={newClientComm.communication}
+                                            onchange={changeQ}>
+                                        </lightning-textarea> -->
+                                        <lightning-input-rich-text formats={formats}
+                                            name="question"
+                                            label="Question"
+                                            variant="label-hidden"
+                                            placeholder="Send an message..."
+                                            value={newClientComm.communication}
+                                            onchange={changeQ}>
+                                        </lightning-input-rich-text>
+                                    </div>
+                                    <div class="slds-col slds-size_1-of-1 slds-m-top_medium">
+                                        <div
+                                            class="slds-grid slds-grid_align-spread slds-grid_vertical-align-center">
+                                            <div
+                                                class="slds-col">
+                                                <c-ccp-cust-file-upload is-disabled={isDisabled}
+                                                    onuploadfile={uploadFile}></c-ccp-cust-file-upload>
+                                            </div>
+                                            <div
+                                                class="slds-col">
+                                                <lightning-button
+                                                    variant="brand"
+                                                    label="Send Enquiry"
+                                                    title="Send Enquiry"
+                                                    onclick={sendEnq}
+                                                    disabled={sendEnqDisabled}>
+                                                </lightning-button>
+                                            </div>
+                                        </div>
+                                        <template if:true={hasFile}>
+                                            <div class="slds-m-top_medium">
+                                                <div
+                                                    class="slds-grid slds-grid_align-spread slds-grid_vertical-align-center">
+                                                    <div class="slds-col slds-size_5-of-6">
+                                                        <div
+                                                            class="slds-grid slds-grid_vertical-align-center"
+                                                            style="gap: 0.75rem;">
+                                                            <lightning-icon icon-name="utility:file"
+                                                                size="small"
+                                                                alternative-text="close"></lightning-icon>
+                                                            <div style="width: 100%;">
+                                                                <div class="slds-truncate"
+                                                                    style="font-weight: 700;">{newClientComm.fileModel.title}</div>
+                                                                <div class="slds-text-color_weak">Size:
+                                                                    {newClientComm.fileModel.size}kb</div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <lightning-button-icon
+                                                        icon-name="utility:delete"
+                                                        class="slds-col" variant="bare" size="large"
+                                                        alternative-text="Delete" title="Delete"
+                                                        onclick={deleteFile}></lightning-button-icon>
+                                                </div>
+                                            </div>
+                                        </template>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="slds-col slds-size_2-of-5 slds-p-left_large slds-border_left">
+                            <div class="slds-grid slds-grid_align-spread" style="font-weight: 500">
+                                <div class="slds-col" style="font-size: 1rem;">Details</div>
+                                <div class="slds-col">
+                                    <span class={caseClass}>{dcase.status}</span>
+                                </div>
+                            </div>
+                            <div class="slds-grid slds-grid_vertical slds-p-vertical_medium" style="gap: .5rem">
+                                <div class="slds-col">
+                                    <div class="slds-grid slds-wrap slds-gutters">
+                                        <div class="slds-col slds-size_1-of-2">
+                                            <div class="slds-form-element">
+                                                <span class="slds-form-element__label">Case Number</span>
+                                                <div class="slds-form-element__control">
+                                                    <div
+                                                        class="slds-form-element__static slds-truncate">{dcase.caseNumber}</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="slds-col slds-size_1-of-2">
+                                            <div class="slds-form-element">
+                                                <span class="slds-form-element__label">Estimation Status</span>
+                                                <div class="slds-form-element__control">
+                                                    <div
+                                                        class="slds-form-element__static slds-truncate">
+                                                        <template if:true={needEst}>
+                                                            <a href="javascript:void(0)" onclick={openApprove}>Take
+                                                                Action</a>
+                                                        </template>
+                                                        <template if:false={needEst}>
+                                                            {dcase.estStatus}
+                                                        </template>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="slds-col">
+                                    <div class="slds-grid slds-wrap slds-gutters">
+                                        <div class="slds-col slds-size_1-of-2">
+                                            <div class="slds-form-element">
+                                                <span class="slds-form-element__label">Estimation Hours</span>
+                                                <div class="slds-form-element__control">
+                                                    <div
+                                                        class="slds-form-element__static slds-truncate">{dcase.estHrs}</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="slds-col slds-size_1-of-2">
+                                            <div class="slds-form-element">
+                                                <span class="slds-form-element__label">Actual Hours</span>
+                                                <div class="slds-form-element__control">
+                                                    <div
+                                                        class="slds-form-element__static slds-truncate">{dcase.actualSpHrs}</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="slds-col">
+                                    <div class="slds-grid slds-wrap slds-gutters">
+                                        <template if:true={readyStt}>
+                                            <div class="slds-col slds-size_1-of-2">
+                                                <div class="slds-form-element">
+                                                    <span class="slds-form-element__label">Confirm Testing?</span>
+                                                    <div class="slds-form-element__control">
+                                                        <div
+                                                            class="slds-form-element__static slds-truncate">
+                                                            <a href="javascript:void(0)" onclick={openAccept}>Take
+                                                                Action</a>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </template>
+                                    </div>
+                                </div>
+                                <div class="slds-col">
+                                    <lightning-input type="text" name="subject" label="Subject" value={dcase.subject}
+                                        onchange={changeInp}>
+                                    </lightning-input>
+                                </div>
+                                <div class="slds-col">
+                                    <div class="slds-grid slds-wrap slds-gutters">
+                                        <div class="slds-col slds-size_1-of-2">
+                                            <div>
+                                                <lightning-combobox name="prior" label="Priority"
+                                                    options={priors}
+                                                    value={dcase.prior} placeholder="Select priority"
+                                                    onchange={changeInp}>
+                                                </lightning-combobox>
+                                            </div>
+                                        </div>
+                                        <div class="slds-col slds-size_1-of-2">
+                                            <div>
+                                                <lightning-combobox name="type" label="Case Type"
+                                                    value={dcase.type}
+                                                    placeholder="Select type" options={types} onchange={changeInp}>
+                                                </lightning-combobox>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="slds-col">
+                                    <div class="slds-form-element case--desc">
+                                        <span class="slds-form-element__label">Description</span>
+                                        <div class="slds-form-element__control">
+                                            {dcase.description}
+                                        </div>
+                                    </div>
+                                    <!-- <lightning-textarea
+                                        name="description"
+                                        label="Description"
+                                        value={dcase.description}
+                                        disabled
+                                        onchange={changeInp}>
+                                    </lightning-textarea> -->
+                                </div>
+
+                                <div if:true={caseDetail.fileL} class="slds-col">
+                                    <p class="slds-m-bottom_small">Uploaded Files:</p>
+                                    <div class="cust-scrollbar" style="max-height: 60px;">
+                                        <template for:each={caseDetail.fileL} for:item="file">
+                                            <div key={file.title}
+                                                class="slds-grid slds-grid_vertical-align-center"
+                                                style="gap: 0.75rem;">
+                                                <lightning-icon icon-name="utility:file" size="x-small"
+                                                    alternative-text="close"></lightning-icon>
+                                                <div style="width: 100%;">
+                                                    <a class="slds-truncate" href={file.publicLink} target="_blank"
+                                                        style="font-weight: 500;">{file.title}</a>
+                                                </div>
+                                            </div>
+                                        </template>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="slds-grid slds-grid_align-end">
+                                <lightning-button class="slds-col slds-p-right_x-small" label="Cancel"
+                                    onclick={cancel}>
+                                </lightning-button>
+                                <lightning-button class="slds-col" label="Save" variant="brand" onclick={save}
+                                    disabled={isSaveDisabled}></lightning-button>
+                            </div>
+                        </div>
+                    </div>
+                </template>
+                <div class="slds-grid slds-grid_align-spread" style="text-decoration:none; font-weight: 500;">
+                    <a class="slds-col" href="javascript:void(0)" onclick={renew}>Renew Contract</a>
+                    <div class="slds-col slds-text-body_small">Powered by <a href="https://crosscloudpartners.com">Cross
+                            Cloud Partners</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</template>

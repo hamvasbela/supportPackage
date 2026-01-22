@@ -1,0 +1,19 @@
+<template>
+    <div class="app-card metric-card">
+        <div class="slds-grid slds-grid_vertical-align-center slds-grid_align-spread">
+            <div>
+                <p class="text-subtext slds-m-bottom_xx-small">{title}</p>
+                <p class="text-header-lg">{value}</p>
+            </div>
+            <div class={iconClass}>
+                <lightning-icon icon-name={icon} size="small" variant="inverse"></lightning-icon>
+            </div>
+        </div>
+        <template lwc:if={trend}>
+             <div class="slds-m-top_smal slds-grid slds-grid_vertical-align-center">
+                 <span class={trendClass}>{trend}%</span>
+                 <span class="text-subtext slds-m-left_xx-small">vs last month</span>
+             </div>
+        </template>
+    </div>
+</template>

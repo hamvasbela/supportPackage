@@ -1,0 +1,57 @@
+@import "c/ccpCssLib";
+
+.commQ,
+.commA {
+  max-width: 80%;
+  padding: 0.75rem 1rem;
+  border-radius: 1.5rem;
+}
+
+.commQ {
+  align-self: end;
+  background-color: var(--color-brand-primary);
+  color: #FFFFFF;
+}
+
+.commA {
+  align-self: start;
+  background-color: var(--color-bg-card-hover);
+  color: var(--color-text-primary);
+}
+
+.case--new { color: var(--color-brand-primary); }
+.case--planned { color: var(--color-warning); }
+.case--inProgress,
+.case--hold { color: var(--color-warning); }
+.case--ready { color: var(--color-brand-gradient-start); }
+.case--accepted,
+.case--done { color: var(--color-success); }
+.case--notRequired,
+.case--notSupported,
+.case--rejected { color: var(--color-text-secondary); }
+
+.case--desc > div {
+  max-height: 30vh;
+  overflow-y: auto;
+  word-wrap: break-word;
+}
+
+.ccp-icon-btn:hover {
+  opacity: 0.9;
+  cursor: pointer;
+}
+
+/* Modal Overrides for Dark Mode */
+.slds-modal__container {
+    background-color: transparent;
+}
+.slds-modal__content {
+    background-color: var(--color-bg-card);
+    color: var(--color-text-primary);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+lightning-input-rich-text {
+  --slds-g-color-border-base-4: #dddbda !important;
+  --slds-g-color-neutral-base-95: var(--slds-g-color-palette-indigo-95);
+}

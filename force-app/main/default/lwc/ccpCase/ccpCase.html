@@ -1,0 +1,59 @@
+<template>
+    <div if:true={caseDetail} class={ctnClass} style="border-radius: 1rem;"
+        onclick={openCase}>
+        <div class="slds-grid slds-grid_align-spread slds-m-bottom_small">
+            <div class="slds-col"><span class={priorClass}
+                    style="font-weight: 600">{prior}</span></div>
+            <div class="slds-col" style="font-style: italic;">{type}</div>
+        </div>
+        <div class="slds-is-relative slds-grid slds-grid_vertical" style="gap: 0.5rem">
+            <div class="slds-col slds-text-heading_small slds-truncate"
+                style="font-weight: 600">{subject}</div>
+            <div class="slds-col slds-truncate">Opened at:&nbsp;
+                <span>
+                    <lightning-formatted-date-time value={createdDate}
+                        time-zone={tz} hour12
+                        year="numeric" month="short" day="2-digit"
+                        hour="2-digit" minute="2-digit"></lightning-formatted-date-time>
+                </span>
+            </div>
+            <div class="slds-col">
+                Est. hours: {estHrs}
+            </div>
+            <div class="slds-col">Est. status: {estStatus}</div>
+            <div class="slds-col">Actual hours: {actualSpHrs}</div>
+            <div if:true={needAction} class="slds-is-absolute slds-grid slds-grid_vertical"
+                style="bottom: 0; right: 0; gap: 0.5rem">
+                <lightning-icon if:false={estStatus} class="case--approve"
+                    name="confirmEst"
+                    icon-name="utility:clock" size="small"
+                    alternative-text="Approve estimation"
+                    onclick={openConfirm}></lightning-icon>
+                <lightning-icon if:true={readyStt} class="case--accept"
+                    name="confirmTest"
+                    icon-name="utility:approval" size="small"
+                    alternative-text="Accept testing"
+                    onclick={openConfirm}></lightning-icon>
+            </div>
+        </div>
+    </div>
+    <template if:true={caseDetail}>
+        <c-ccp-case-detail if:true={caseDetailOpen} case-detail={caseDetail} case-class={caseClass}
+            tz={tz} lc={lc} need-est={needEst} ready-stt={readyStt}
+            onclose={closeCase} onopenconfirm={openConfirmFromChild}></c-ccp-case-detail>
+    </template>
+    <template if:true={needAction}>
+        <template if:true={openApprove}>
+            <c-ccp-confirm title="Request For Approval" name="est"
+                description="Do you agree with the given estimation hours?"
+                no-label='Reject' yes-label="Approve" onclose={closeConfirm}
+                onconfirm={handleConfirmation}></c-ccp-confirm>
+        </template>
+        <template if:true={openAccept}>
+            <c-ccp-confirm title="Request For Accept" name="test"
+                description="Do you accept the testing?"
+                no-label='Reject' yes-label="Accept" onclose={closeConfirm}
+                onconfirm={handleConfirmation}></c-ccp-confirm>
+        </template>
+    </template>
+</template>

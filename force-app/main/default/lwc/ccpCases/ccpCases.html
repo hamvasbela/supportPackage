@@ -1,0 +1,20 @@
+<template>
+    <div class="slds-grid slds-grid_vertical"
+        style="gap: 1.5rem;">
+        <template iterator:c={cases}>
+            <div key={c.value.id} class="slds-col">
+                <!-- <c-ccp-case
+                    case-id={c.value.id}
+                    case-class={caseClass}
+                    number={c.value.caseNumber}
+                    type={c.value.type}
+                    prior={c.value.prior} subject={c.value.subject}
+                    open-dt={c.value.createdDate} status={c.value.status}
+                    est-stt={c.value.estStatus}
+                    est-hrs={c.value.estHrs}
+                    actual-hrs={c.value.actualSpHrs}></c-ccp-case> -->
+                <c-ccp-case case-detail={c.value} case-class={caseClass}></c-ccp-case>
+            </div>
+        </template>
+    </div>
+</template>

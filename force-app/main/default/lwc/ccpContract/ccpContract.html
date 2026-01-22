@@ -1,0 +1,52 @@
+<template>
+    <div class="slds-box app-card">
+        <div class="text-header-lg slds-p-bottom_small">Contract Information</div>
+        <div if:false={conExpired} class="slds-grid slds-grid_vertical slds-grid_align-center contract-info-ctn"
+            style="gap: 0.75rem;">
+            <div class="slds-col">
+                <label>Contract Number:&nbsp;</label>
+                {conNumber}
+            </div>
+            <div class="slds-col">
+                <label>Type:&nbsp;</label>
+                {type}
+            </div>
+            <div class="slds-col">
+                <label>Status:&nbsp;</label>
+                {status}
+            </div>
+            <div class="slds-col">
+                <label>Start Date:&nbsp;</label>
+                <lightning-formatted-date-time time-zone={tz} value={startD}></lightning-formatted-date-time>
+            </div>
+            <div class="slds-col">
+                <label>End Date:&nbsp;</label>
+                <lightning-formatted-date-time time-zone={tz} value={endD}></lightning-formatted-date-time>
+            </div>
+            <div class="slds-col">
+                <label>Remaining days:&nbsp;</label>
+                {remDays}
+            </div>
+            <div class="slds-col">
+                <label>Remaining hours:&nbsp;</label>
+                {remSpHrs}
+            </div>
+            <div
+                class="slds-col slds-p-top_small">
+                <div if:true={needInform} class="slds-p-bottom_medium slds-text-color_weak" style="font-style: italic;">
+                    <template if:true={isDepleted}>{conExpiredMsg}</template>
+                    <template if:true={almostExpired}>{almostExpiredMsg}</template>
+                </div>
+                <lightning-button label="Renew Contract"
+                    onclick={renew} style="font-size: 0.8125rem;"></lightning-button>
+            </div>
+        </div>
+        <div if:true={conExpired}>
+            <div class="slds-p-bottom_medium slds-text-color_weak" style="font-style: italic;">
+                {conExpiredMsg}
+            </div>
+            <lightning-button label="Renew Contract"
+                onclick={renew} style="font-size: 0.8125rem;"></lightning-button>
+        </div>
+    </div>
+</template>

@@ -1,0 +1,53 @@
+<!-- Overview -->
+<template>
+    <div class="slds-grid overview1-ctn">
+        <!-- Chart Section -->
+        <div class="slds-is-relative slds-col slds-size_3-of-4 app-card">
+            <template if:true={showSpinner}>
+                <c-ccp-spinner></c-ccp-spinner>
+            </template>
+            <div class="slds-grid slds-grid_align-spread slds-p-bottom_medium">
+                <div>
+                    <div class="text-header-lg">General view</div>
+                    <div class="text-subtext">Contract Usage Overview</div>
+                </div>
+
+                <div class="slds-grid slds-grid_vertical-align-center" style="gap: 0.5rem">
+                    <lightning-button-group>
+                        <lightning-button data-id='week'
+                            variant={wVar}
+                            label="Week"
+                            onclick={changeChartView}></lightning-button>
+                        <lightning-button data-id='fortnight'
+                            variant={fVar}
+                            label="Fortnight"
+                            onclick={changeChartView}></lightning-button>
+                        <lightning-button data-id='month'
+                            variant={mVar}
+                            label="Month"
+                            onclick={changeChartView}></lightning-button>
+                    </lightning-button-group>
+                    <lightning-button-icon
+                        icon-name="utility:refresh"
+                        alternative-text="Refresh"
+                        title="Refresh"
+                        variant="border-filled"
+                        onclick={refresh}></lightning-button-icon>
+                </div>
+            </div>
+
+            <div style="position: relative; height: 50vh; width: 100%">
+                <canvas class="line" lwc:dom="manual"></canvas>
+            </div>
+        </div>
+
+        <!-- Contract Details Side Panel -->
+        <div class="slds-col slds-size_1-of-4">
+            <c-ccp-contract
+                contract={contract}
+                con-expired={conExpired}
+                onloading={loading}>
+            </c-ccp-contract>
+        </div>
+    </div>
+</template>

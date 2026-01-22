@@ -1,0 +1,31 @@
+<template>
+    <div class="slds-form-element">
+        <div class="slds-form-element__control">
+            <div class="slds-file-selector slds-file-selector_files">
+                <div class="slds-file-selector__dropzone"
+                    style="border-color: #dddbda; border-radius: 0.6rem;"
+                    ondragover={dragOver}
+                    ondragleave={dragLeave}
+                    ondrop={drop}>
+                    <input class="slds-file-selector__input slds-assistive-text"
+                        type="file" id="file-upload-input-107" data-name="file"
+                        accept="*" multiple={isMultiple} disabled={isDisabled}
+                        onchange={uploadFile}/>
+                    <label class="slds-file-selector__body" for="file-upload-input-107">
+                        <span
+                            class="slds-file-selector__button slds-button slds-button_neutral"
+                            style="cursor: pointer; border-color: #dddbda;">
+                            <svg class="slds-button__icon slds-button__icon_left">
+                                <use
+                                    xlink:href="/_slds/icons/utility-sprite/svg/symbols.svg#upload"></use>
+                            </svg>
+                            Upload Files</span>
+                        <span class="slds-file-selector__text slds-medium-show">or Drop
+                            Files</span>
+                    </label>
+                </div>
+            </div>
+        </div>
+        <div if:true={isExceedLimit} class="slds-form-element__help">Only under 3500kb file is allowed</div>
+    </div>
+</template>

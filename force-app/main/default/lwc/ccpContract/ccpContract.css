@@ -1,0 +1,9 @@
+@import "c/ccpCssLib";
+
+.bg-gradient-to-r {
+  background: linear-gradient(45deg, #22c55e80 7%, #25ebdb80 40%, #2563eb80 100%);
+}
+
+.contract-info-ctn .slds-col label {
+  font-weight: 600;
+}

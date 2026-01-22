@@ -1,0 +1,25 @@
+@import "c/ccpCssLib";
+
+.main-container {
+  display: flex;
+  overflow: hidden;
+  height: 80vh;
+  background-color: var(--color-bg-body);
+  border-radius: var(--bor-radius);
+}
+
+.nav-container {
+  flex-shrink: 0;
+  height: 100%;
+  z-index: 100;
+}
+
+.content-container {
+  flex-grow: 1;
+  overflow-y: auto;
+  height: 100%;
+}
+
+.content-body {
+  height: 100%;
+}

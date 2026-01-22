@@ -1,0 +1,138 @@
+@import "c/ccpCssLib";
+
+.ctn {
+  margin-top: 100px;
+  height: 300px;
+}
+
+.side-nav {
+  height: 100%;
+  background-color: var(--color-bg-body) !important;
+  overflow: hidden;
+  z-index: 10;
+  transition: width 0.2s;
+  border-right: 1px solid rgba(0,0,0,0.05);
+}
+
+.collapsed {
+  max-width: fit-content;
+  width: 3rem;
+}
+
+.expanded {
+  width: 180px; /* Width for text */
+}
+
+.nav-label {
+  display: none;
+  opacity: 0;
+  transition: all 0.2s;
+  /* font-size: 0.75rem; */
+}
+
+.expanded .nav-label {
+  display: inline;
+  opacity: 1;
+}
+
+.nav-item {
+  position: relative;
+  cursor: pointer;
+  width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  transition: background-color 0.2s;
+  color: #706e6b;
+}
+
+.nav-item:hover,
+.nav-item-helper:hover,
+.nav-item-helper.selected {
+  background-color: var(--color-bg-card-hover);
+  color: var(--color-text-secondary);
+}
+
+.nav-item:hover lightning-icon,
+.nav-item-helper:hover lightning-icon {
+    --slds-c-icon-color-foreground-default: var(--color-text-secondary);
+}
+
+.nav-item.selected {
+  background-color: var(--color-brand-primary);
+  color: #FFFFFF;
+}
+
+.nav-item.selected lightning-icon,
+.nav-item-helper.selected lightning-icon {
+  --slds-c-icon-color-foreground-default: #FFFFFF;
+}
+
+.expanded .nav-item:hover,
+.nav-item.selected {
+  padding-left: calc(1rem - 4px);
+}
+
+.expanded .nav-item[data-value="singleItem"]:hover {
+  border-left: unset;
+  padding-left: 0.75rem;
+}
+
+/* .nav-item-helper:hover,
+.nav-item-helper.selected {
+  background-color: var(--slds-g-color-palette-neutral-95);
+  color: var(--slds-g-color-palette-neutral-60);
+}
+
+.nav-item-helper:hover lightning-icon,
+.nav-item-helper.selected lightning-icon {
+  --slds-c-icon-color-foreground-default: var(--slds-g-color-palette-neutral-60);
+} */
+
+.nav-item.selected {
+  font-weight: 600;
+}
+
+/* Specific background and icon colour per item on hover/selected */
+/* .nav-item[data-value="caseList"]:hover,
+.nav-item[data-value="caseList"].selected {
+  background-color: var(--slds-g-color-palette-indigo-95);
+  color: var(--slds-g-color-palette-indigo-60);
+}
+
+.nav-item[data-value="caseList"]:hover lightning-icon,
+.nav-item[data-value="caseList"].selected lightning-icon {
+  --slds-c-icon-color-foreground-default: var(--slds-g-color-palette-indigo-60);
+}
+
+.nav-item[data-value="dashboard"]:hover,
+.nav-item[data-value="dashboard"].selected {
+  background-color: var(--slds-g-color-palette-green-95);
+  color: var(--slds-g-color-palette-green-60);
+}
+
+.nav-item[data-value="dashboard"]:hover lightning-icon,
+.nav-item[data-value="dashboard"].selected lightning-icon {
+  --slds-c-icon-color-foreground-default: var(--slds-g-color-palette-green-60);
+}
+
+.nav-item[data-value="contract"]:hover,
+.nav-item[data-value="contract"].selected {
+  background-color: var(--slds-g-color-palette-neutral-95);
+  color: var(--slds-g-color-palette-neutral-60);
+}
+
+.nav-item[data-value="contract"]:hover lightning-icon,
+.nav-item[data-value="contract"].selected lightning-icon {
+  --slds-c-icon-color-foreground-default: var(--slds-g-color-palette-neutral-60);
+}
+
+.nav-item[data-value="renewContract"]:hover,
+.nav-item[data-value="renewContract"].selected {
+  background-color: var(--slds-g-color-palette-orange-95);
+  color: var(--slds-g-color-palette-orange-60);
+}
+
+.nav-item[data-value="renewContract"]:hover lightning-icon,
+.nav-item[data-value="renewContract"].selected lightning-icon {
+  --slds-c-icon-color-foreground-default: var(--slds-g-color-palette-orange-60);
+} */

@@ -1,0 +1,75 @@
+@import "c/ccpCssLib";
+
+.kanban-board {
+  display: flex;
+  overflow-x: auto;
+  height: 100%;
+  padding-bottom: 1rem;
+  margin: 0 -1rem;
+}
+
+.kanban-column {
+  flex: 0 0 280px;
+  background-color: var(--color-bg-card); /* Dark card bg */
+  display: flex;
+  flex-direction: column;
+  max-height: 100%;
+  transition: background-color 0.2s ease;
+}
+
+.kanban-column:not(:last-child) {
+  border-right: 1px solid #dddbda;
+}
+
+.kanban-column.drag-over {
+  background-color: var(--color-bg-card-hover);
+  box-shadow: inset 0 0 0 2px var(--color-brand-primary);
+}
+
+.column-header {
+  padding: 0 1rem;
+  padding-bottom: 0.25rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.column-content {
+  padding: 0.5rem 1rem;
+  overflow-y: auto;
+  flex-grow: 1;
+}
+
+.kanban-card-wrapper {
+  margin-bottom: 0.5rem;
+  cursor: grab;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.kanban-card-wrapper:active {
+  cursor: grabbing;
+}
+
+.kanban-card-wrapper.dragging {
+  opacity: 0.5;
+  transform: scale(0.95);
+}
+
+.custom-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.custom-scroll::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+.custom-scroll::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 3px;
+}
+
+.custom-scroll::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}

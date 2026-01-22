@@ -1,0 +1,167 @@
+<template>
+    <div class="slds-is-relative" style="height: 100%; display: flex; flex-direction: column;">
+        <template if:true={showSpinner}>
+            <c-ccp-spinner></c-ccp-spinner>
+        </template>
+        <!-- Row 1: Search & View Controls -->
+        <div class="slds-grid slds-grid_align-spread slds-m-bottom_x-small">
+            <div class="slds-col slds-grow">
+                <lightning-input
+                    type="search"
+                    label="Search Cases"
+                    placeholder="Search by Subject or Number..."
+                    variant="label-hidden"
+                    onchange={handleSearch}
+                    class="search-bar-top">
+                </lightning-input>
+            </div>
+            <div class="slds-col slds-no-flex slds-m-left_small">
+                <lightning-button-group>
+                    <lightning-button-icon
+                        icon-name="utility:kanban"
+                        variant={kanbanVariant}
+                        onclick={showKanban}
+                        alternative-text="Kanban View"
+                        title="Kanban View">
+                    </lightning-button-icon>
+                    <lightning-button-icon
+                        icon-name="utility:table"
+                        variant={listVariant}
+                        onclick={showList}
+                        alternative-text="List View"
+                        title="List View">
+                    </lightning-button-icon>
+                </lightning-button-group>
+                <lightning-button-icon
+                    icon-name="utility:refresh"
+                    onclick={handleRefresh}
+                    alternative-text="Refresh"
+                    class="slds-m-left_x-small"
+                    variant="border-filled">
+                </lightning-button-icon>
+            </div>
+        </div>
+
+        <!-- Row 2: Filter Toggle + Status Dropdown + Badges -->
+        <div class="slds-grid slds-grid_vertical-align-center slds-m-bottom_small">
+            <div class="slds-col slds-no-flex slds-m-right_small">
+                <lightning-button-icon
+                    icon-name="utility:filterList"
+                    variant={filterBtnVariant}
+                    onclick={toggleFilters}
+                    alternative-text="Toggle Filters"
+                    title="Toggle Filters">
+                </lightning-button-icon>
+            </div>
+            <!-- <div class="slds-col slds-no-flex slds-m-right_small" style="width: 200px;">
+                <lightning-combobox
+                    name="statusGroup"
+                    value={statusGroup}
+                    options={statusGroupOptions}
+                    onchange={handleStatusGroupChange}
+                    variant="label-hidden"
+                    label="Status Group">
+                </lightning-combobox>
+            </div> -->
+            <div class="slds-col slds-grow">
+                <div class="slds-grid slds-wrap" style="gap: 0.5rem;">
+                    <template for:each={activeBadges} for:item="b">
+                        <span key={b.label} class={b.color}
+                            style="font-size: 0.65rem; padding: 2px 8px; border-radius: 10px; font-weight: 600; text-transform: uppercase;">
+                            {b.label}
+                        </span>
+                    </template>
+                </div>
+            </div>
+        </div>
+
+        <!-- Expandable Filter Panel -->
+        <div class={filterPanelClass}>
+            <div class="slds-grid slds-gutters_direct slds-p-around_medium">
+                <div class="slds-col slds-size_3-of-12">
+                    <lightning-input
+                        variant="label-stacked"
+                        label="Opened From"
+                        type="date"
+                        value={dateFrom}
+                        data-name="dateFrom"
+                        onchange={handleFilterChange}></lightning-input>
+                </div>
+                <div class="slds-col slds-size_3-of-12">
+                    <lightning-input
+                        variant="label-stacked"
+                        label="Opened To"
+                        type="date"
+                        value={dateTo}
+                        data-name="dateTo"
+                        onchange={handleFilterChange}></lightning-input>
+                </div>
+                <div class="slds-col slds-size_2-of-12">
+                    <lightning-combobox
+                        variant="label-stacked"
+                        label="Priority"
+                        options={casePriors}
+                        value={filterPriority}
+                        data-name="filterPriority"
+                        onchange={handleFilterChange}></lightning-combobox>
+                </div>
+                <div class="slds-col slds-size_2-of-12">
+                    <lightning-combobox
+                        variant="label-stacked"
+                        label="Case Type"
+                        options={caseTypes}
+                        value={filterType}
+                        data-name="filterType"
+                        onchange={handleFilterChange}></lightning-combobox>
+                </div>
+                <div class="slds-col slds-size_2-of-12">
+                    <lightning-combobox
+                        variant="label-stacked"
+                        name="statusGroup"
+                        value={statusGroup}
+                        options={statusGroupOptions}
+                        onchange={handleStatusGroupChange}
+                        label="Status Group">
+                    </lightning-combobox>
+                </div>
+                <!-- <div class="slds-col slds-size_2-of-12">
+                    <lightning-combobox label="Specific Status" options={specificStatusOptions} value={filterStatus}
+                        data-name="filterStatus" onchange={handleFilterChange}></lightning-combobox>
+                </div> -->
+            </div>
+        </div>
+
+        <!-- Views -->
+        <div style="flex-grow: 1; overflow: hidden; min-height: 0;">
+            <template if:true={isKanban}>
+                <c-ccp-kanban
+                    cases={filteredCases}
+                    status-group={statusGroup}
+                    onrefresh={handleRefresh}>
+                </c-ccp-kanban>
+            </template>
+            <template if:false={isKanban}>
+                <c-ccp-list-view
+                    cases={filteredCases}
+                    onrefresh={handleRefresh}
+                    onrowaction={handleRowAction}
+                    total-count={totalCount}
+                    page-number={pageNumber}
+                    page-size={pageSize}
+                    sorted-by={sortBy}
+                    sort-direction={sortDirection}
+                    onsort={handleSort}
+                    onpagechange={handlePageChange}>
+                </c-ccp-list-view>
+            </template>
+        </div>
+
+        <template if:true={selectedCase}>
+            <c-ccp-case-detail
+                case-detail={selectedCase}
+                case-class="case-modal"
+                onclose={closeDetail}>
+            </c-ccp-case-detail>
+        </template>
+    </div>
+</template>

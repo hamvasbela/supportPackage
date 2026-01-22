@@ -1,0 +1,6 @@
+@import "c/ccpCssLib";
+
+.overview1-ctn {
+  gap: 1rem;
+  margin-right: 1rem;
+}

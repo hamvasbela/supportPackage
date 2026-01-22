@@ -1,0 +1,61 @@
+<template>
+    <div class="app-card" style="height: 100%; overflow: hidden; display: flex; flex-direction: column;">
+        <div class="slds-p-bottom_small text-header-lg">Activity Table</div>
+        
+        <div class="table-container cust-scrollbar">
+            <table class="custom-table">
+                <thead>
+                    <tr>
+                        <th onclick={onHandleSort} data-field="caseNumber">
+                            Case ID <lightning-icon icon-name="utility:arrowdown" size="xx-small" if:true={isSortByCaseNumber}></lightning-icon>
+                        </th>
+                        <th onclick={onHandleSort} data-field="subject">
+                            Subject <lightning-icon icon-name="utility:arrowdown" size="xx-small" if:true={isSortBySubject}></lightning-icon>
+                        </th>
+                         <th onclick={onHandleSort} data-field="createdDate">
+                            Date <lightning-icon icon-name="utility:arrowdown" size="xx-small" if:true={isSortByDate}></lightning-icon>
+                        </th>
+                        <th onclick={onHandleSort} data-field="status">
+                            Status <lightning-icon icon-name="utility:arrowdown" size="xx-small" if:true={isSortByStatus}></lightning-icon>
+                        </th>
+                        <th>Priority</th>
+                        <th>Est. Hours</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <template for:each={cases} for:item="item">
+                        <tr key={item.id} class="table-row" onclick={handleRowClick} data-id={item.id} style="cursor: pointer;">
+                            <td class="text-brand">#{item.caseNumber}</td>
+                            <td>
+                                <div class="slds-truncate" title={item.subject}>{item.subject}</div>
+                            </td>
+                            <td>
+                                <lightning-formatted-date-time value={item.createdDate} year="numeric" month="short" day="2-digit"></lightning-formatted-date-time>
+                            </td>
+                            <td>
+                                <span class={item.statusClass}>{item.status}</span>
+                            </td>
+                            <td>{item.priority}</td>
+                            <td>{item.estHrs}</td>
+                        </tr>
+                    </template>
+                </tbody>
+            </table>
+            <template if:false={cases.length}>
+                 <div class="slds-p-around_medium slds-text-align_center text-subtext">No cases found.</div>
+            </template>
+        </div>
+
+        <!-- Pagination Footer -->
+        <div class="slds-p-vertical_small slds-grid slds-grid_align-spread slds-grid_vertical-align-center slds-border_top" style="border-color: rgba(255,255,255,0.05);">
+            <div class="text-subtext slds-text-body_small">
+                Showing {showingRange} of {totalCount} cases
+            </div>
+            <div class="slds-grid slds-grid_vertical-align-center">
+                <lightning-button-icon icon-name="utility:left" variant="border-filled" onclick={handlePrev} disabled={isFirstPage} size="small" class="slds-m-right_x-small"></lightning-button-icon>
+                <span class="text-subtext slds-m-horizontal_small">Page {pageNumber}</span>
+                <lightning-button-icon icon-name="utility:right" variant="border-filled" onclick={handleNext} disabled={isLastPage} size="small" class="slds-m-left_x-small"></lightning-button-icon>
+            </div>
+        </div>
+    </div>
+</template>

@@ -1,0 +1,22 @@
+.sidebar {
+  height: 100%;
+  overflow: hidden;
+  transition: width 0.3s ease;
+  z-index: 10;
+}
+
+.sidebar.expanded {
+  width: fit-content !important;
+}
+
+.nav-item {
+  cursor: pointer;
+}
+
+.nav-item:hover {
+  background: var(--slds-g-color-brand-base-90);
+}
+
+.sidebar.expanded .nav-label {
+  opacity: 1;
+}

@@ -1,0 +1,30 @@
+<template>
+    <div if:true={isLoaded} class="kanban-board">
+        <template for:each={columns} for:item="col">
+            <div key={col.status}
+                class="kanban-column"
+                ondrop={handleDrop}
+                ondragover={handleDragOver}
+                ondragleave={handleDragLeave}
+                data-status={col.status}>
+
+                <div class="column-header" style="gap: 0.5rem;">
+                    <h2 class="slds-text-heading_small">{col.label}</h2>
+                    <span class="slds-badge" style="font-size: 0.625rem;">{col.count}</span>
+                </div>
+
+                <div class="column-content custom-scroll">
+                    <template for:each={col.cases} for:item="c">
+                        <div key={c.id}
+                            class="kanban-card-wrapper"
+                            draggable="true"
+                            ondragstart={handleDragStart}
+                            data-id={c.id}>
+                            <c-ccp-case case-detail={c} case-class="kanban-card"></c-ccp-case>
+                        </div>
+                    </template>
+                </div>
+            </div>
+        </template>
+    </div>
+</template>

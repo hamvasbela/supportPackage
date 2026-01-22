@@ -1,0 +1,23 @@
+<template>
+    <nav class="slds-border_right sidebar">
+        <!-- Toggle button (Rows icon) -->
+        <div class="slds-grid slds-grid_vertical-align-center slds-p-around--small nav-item toggle"
+            onclick={handleToggle} style="gap: 0.75rem;">
+            <lightning-icon icon-name="utility:rows" size="x-small"></lightning-icon>
+            <span if:true={isRendered} class="nav-label">Menu</span>
+        </div>
+
+        <!-- Navigation items from array -->
+        <template for:each={navItems} for:item="item">
+            <div
+                key={item.value}
+                class="slds-grid slds-grid_vertical-align-center slds-p-around--small nav-item"
+                style="gap: 0.75rem;"
+                data-page={item.value}
+                onclick={handleNav}>
+                <lightning-icon icon-name={item.iconName} size="x-small"></lightning-icon>
+                <div if:true={isRendered} class="nav-label">{item.label}</div>
+            </div>
+        </template>
+    </nav>
+</template>

@@ -1,0 +1,70 @@
+<template>
+    <div class="ctn slds-form-element">
+        <label class="slds-form-element__label">{label}</label>
+        <c-ccp-click-outside func={closeMultiPl}>
+            <div class="slds-form-element__control">
+                <div class="slds-combobox_container">
+                    <div data-id='comboboxCtn'
+                        class='slds-combobox slds-dropdown-trigger slds-dropdown-trigger_click'>
+                        <div
+                            class="slds-combobox__form-element slds-input-has-icon slds-input-has-icon_right"
+                            role="none" onclick={openMultiPl}>
+                            <div role="combobox" tabindex="0"
+                                class='slds-input_faux slds-combobox__input slds-combobox__input-value'>
+                                <div
+                                    class="slds-truncate slds-p-right_xx-large">{placeholder}</div>
+                            </div>
+                            <span
+                                class="slds-icon_container slds-icon-utility-down slds-input__icon slds-input__icon_right">
+                                <lightning-icon icon-name="utility:down"
+                                    alternative-text="Down"
+                                    title="Down"
+                                    size="x-small"></lightning-icon>
+                            </span>
+                        </div>
+                        <div
+                            class="slds-dropdown slds-dropdown_length-5 slds-dropdown_fluid"
+                            role="listbox"
+                            tabindex="0">
+                            <div class="slds-is-relative">
+                                <ul class="slds-listbox slds-listbox_vertical"
+                                    role="presentation">
+                                    <template iterator:opt={options}>
+                                        <li key={opt.value.value}
+                                            data-index={opt.value.index}
+                                            data-value={opt.value.value}
+                                            role="presentation"
+                                            class="slds-listbox__item"
+                                            onclick={selectOtp}>
+                                            <!-- Select here -->
+                                            <div
+                                                class="slds-media slds-listbox__option slds-listbox__option_plain slds-media_small"
+                                                role="option">
+                                                <span
+                                                    class="slds-media__figure slds-listbox__option-icon">
+                                                    <template
+                                                        if:true={opt.value.isSelected}>
+                                                        <lightning-icon
+                                                            icon-name="utility:check"
+                                                            alternative-text="Check"
+                                                            title="Check"
+                                                            size="x-small"></lightning-icon>
+                                                    </template>
+                                                </span>
+                                                <span class="slds-media__body">
+                                                    <span class="slds-truncate"
+                                                        title={opt.value.label}>{opt.value.label}</span>
+                                                </span>
+                                            </div>
+                                        </li>
+                                    </template>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </c-ccp-click-outside>
+    </div>
+
+</template>

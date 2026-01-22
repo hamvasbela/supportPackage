@@ -1,0 +1,40 @@
+<template>
+    <div class={ctnClasses} style="gap: 0.5rem;">
+        <div class="slds-grid slds-grid_align-spread">
+            <template if:true={clientCommunication.isClient}>
+                <lightning-formatted-date-time
+                    class="slds-p-right_large"
+                    value={clientCommunication.createdDate}
+                    style="font-style: italic; font-size: 0.7rem"
+                    time-zone={tz}
+                    hour="2-digit"
+                    minute="2-digit">
+                </lightning-formatted-date-time>
+            </template>
+            <div if:true={clientCommunication.isClient} class="slds-col slds-p-right_large"
+                style="font-style: italic; color: #ea001e">
+                <template if:true={isRejectEst}>Reject estimation</template>
+                <template if:true={isRejectTesting}>Reject testing</template>
+            </div>
+            <div class="slds-col" style="font-weight: 600">{clientCommunication.username}</div>
+            <template if:false={clientCommunication.isClient}>
+                <lightning-formatted-date-time
+                    class="slds-p-left_large"
+                    value={clientCommunication.createdDate}
+                    style="font-style: italic; font-size: 0.7rem"
+                    time-zone={tz}
+                    hour="2-digit"
+                    minute="2-digit">
+                </lightning-formatted-date-time>
+            </template>
+        </div>
+        <div class="slds-grid slds-grid_vertical" style="gap: 0.25rem;">
+            <lightning-formatted-rich-text if:false={clientCommunication.isClient}
+                value={clientCommunication.answer}></lightning-formatted-rich-text>
+            <lightning-formatted-rich-text if:true={clientCommunication.isClient}
+                value={clientCommunication.question}></lightning-formatted-rich-text>
+            <lightning-formatted-url class="slds-truncate" if:true={clientCommunication.attachmentLink}
+                value={clientCommunication.attachmentLink} target="_blank"></lightning-formatted-url>
+        </div>
+    </div>
+</template>

@@ -1,0 +1,56 @@
+<template>
+    <article if:false={conExpired} class="slds-is-relative slds-theme_default"
+        style="overflow: hidden; min-height: 62vh;">
+        <div class="slds-grid slds-grid_align-spread slds-p-around_small slds-p-top_xx-small">
+            <div class="slds-col">
+                <div class="slds-grid">
+                    <lightning-button class="slds-col" label="Raise a Case"
+                        onclick={raiseCase}></lightning-button>
+                </div>
+            </div>
+            <div class="slds-col">
+                <div class="slds-grid" style="gap: 0.5rem;">
+                    <lightning-button-icon
+                        class="slds-col"
+                        icon-name="utility:refresh"
+                        alternative-text="Refresh"
+                        title="Refresh"
+                        onclick={refresh}></lightning-button-icon>
+                    <lightning-combobox label="Change view"
+                        variant="label-hidden"
+                        dropdown-alignment="right"
+                        options={viewOpts} value={focusView}
+                        placeholder="Change view"
+                        onchange={changeView}></lightning-combobox>
+                </div>
+            </div>
+        </div>
+        <div
+            class="slds-grid slds-m-vertical_medium slds-text-title_caps"
+            style="font-size: 1rem;">
+            <template iterator:stt={sttTitles}>
+                <div key={stt.value}
+                    class="slds-col slds-p-horizontal_small slds-size_1-of-5">{stt.value}</div>
+            </template>
+        </div>
+        <div if:true={cases}
+            class="slds-grid cust-scrollbar slds-p-bottom_small" style="max-height: 50vh; overflow-y: auto">
+            <template iterator:cs={cases}>
+                <div key={cs.value.sttVal} class='slds-col slds-p-horizontal_small slds-size_1-of-5'>
+                    <c-ccp-cases cases={cs.value.cases} case-class={cs.value.caseClass}
+                        onrefreshcases={refreshFromChild}></c-ccp-cases>
+                </div>
+            </template>
+        </div>
+    </article>
+    <div if:true={conExpired} class="slds-p-around--large"
+        style="text-align: center;">
+        <div class="slds-p-bottom_medium slds-text-color_weak" style="font-size: 1rem; font-style: italic">The
+            Service Support contract
+            has been expired. For continuous and optimal support, please click the button below.</div>
+        <lightning-button label="Renew Contact"
+            onclick={renew} style="font-size: 0.8125rem;"></lightning-button>
+    </div>
+    <c-ccp-case-new if:true={modalOpen} onclose={closeModal} contract={contract}
+        onrefresh={refresh}></c-ccp-case-new>
+</template>

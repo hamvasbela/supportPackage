@@ -1,0 +1,113 @@
+<template>
+  <!-- modal -->
+
+  <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-01"
+    class="slds-modal slds-fade-in-open">
+    <div class="slds-modal__container">
+      <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse">
+        <svg class="slds-button__icon slds-button__icon_large" aria-hidden="true">
+          <use xlink:href="/assets/icons/utility-sprite/svg/symbols.svg#close"></use>
+        </svg>
+        <span class="slds-assistive-text">Cancel and close</span>
+      </button>
+      <div class="slds-modal__header">
+        <h1 id="modal-heading-01" class="slds-modal__title slds-hyphenate" style="font-weight: bold;">Register CCP
+          Service Support </h1>
+      </div>
+      <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+        <div class="formContainer" id="formContainer">
+          <lightning-spinner if:true={showSpinner} class="loadingSpinner" variant="brand">
+          </lightning-spinner>
+          <!-- input form data -->
+          <template if:true={requestOrder}>
+            <div class="slds-grid slds-wrap slds-gutters">
+              <!-- Customer information -->
+              <div class="slds-col slds-size_1-of-1 slds-m-bottom_medium">
+                <div class="slds-text-heading_small slds-m-bottom_small"><Strong>Contact Information</Strong></div>
+                <div class="slds-box slds-theme_shade">
+                  <lightning-layout multiple-rows>
+                    <lightning-layout-item size="6" padding="around-small">
+                      <lightning-input type="text" label="First Name" onchange={handleFirstNameChange}
+                        required></lightning-input>
+                    </lightning-layout-item>
+                    <lightning-layout-item size="6" padding="around-small">
+                      <lightning-input type="text" label="Last Name" onchange={handleLastNameChange}
+                        required></lightning-input>
+                    </lightning-layout-item>
+                    <lightning-layout-item size="6" padding="around-small">
+                      <lightning-input type="email" label="Email" onchange={handleEmailChange} required></lightning-input>
+                    </lightning-layout-item>
+                    <lightning-layout-item size="6" padding="around-small">
+                      <lightning-input type="tel" label="Phone" onchange={handlePhoneChange} required></lightning-input>
+                    </lightning-layout-item>
+                    <lightning-layout-item size="12" padding="around-small">
+                        <lightning-combobox
+                            name="country"
+                            label="Country"
+                            value={selectedCountry}
+                            placeholder="Select Country"
+                            options={countryOptions}
+                            onchange={handleCountryChange}
+                            required>
+                        </lightning-combobox>
+                    </lightning-layout-item>
+                  </lightning-layout>
+                </div>
+              </div>
+
+              <!-- Contract order -->
+              <div class="slds-col slds-size_1-of-1">
+                <div class="slds-text-heading_small slds-m-bottom_small"><Strong>Order Details</Strong></div>
+                <div class="slds-box slds-theme_shade">
+                  <lightning-layout multiple-rows>
+                    <lightning-layout-item size="6" padding="around-small">
+                      <lightning-input type="number" label="Total Hours" placeholder="" required
+                        onchange={handleTotalHoursChange}></lightning-input>
+                    </lightning-layout-item>
+                    <lightning-layout-item size="6" padding="around-small">
+                      <lightning-combobox data-name="term" name="term" label="Contract Term" placeholder=""
+                        options={contractTermOptions} value={value} onchange={handleTermChange} required>
+                      </lightning-combobox>
+                    </lightning-layout-item>
+                    
+                    <!-- Pricing Summary -->
+                    <lightning-layout-item size="12" padding="around-small" class="slds-border_top slds-m-top_small">
+                        <div class="slds-grid slds-grid_vertical slds-text-align_right">
+                            <div class="slds-col slds-p-vertical_xx-small">
+                                <span class="slds-m-right_medium">Subtotal:</span>
+                                <lightning-formatted-number value={subtotal} format-style="currency" currency-code="USD"></lightning-formatted-number>
+                            </div>
+                            <div class="slds-col slds-p-vertical_xx-small">
+                                <span class="slds-m-right_medium">{taxLabel}:</span>
+                                <lightning-formatted-number value={taxAmount} format-style="currency" currency-code="USD"></lightning-formatted-number>
+                            </div>
+                            <div class="slds-col slds-p-vertical_small slds-text-heading_small" style="font-weight: bold;">
+                                <span class="slds-m-right_medium">Total:</span>
+                                <lightning-formatted-number value={totalAmount} format-style="currency" currency-code="USD"></lightning-formatted-number>
+                            </div>
+                        </div>
+                    </lightning-layout-item>
+                  </lightning-layout>
+                </div>
+              </div>
+            </div>
+          </template>
+          <!-- Add the payment page -->
+          <div if:false={requestOrder}>
+            <div if:true={showPaymentPage}>
+              <!-- show the payment page -->
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slds-modal__footer">
+        <button class="slds-button slds-button_neutral">Cancel</button>
+        <button class="slds-button slds-button_brand" onclick={handleFormSubmit}>Submit</button>
+      </div>
+    </div>
+  </section>
+  <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+
+  <!-- form -->
+
+</template>

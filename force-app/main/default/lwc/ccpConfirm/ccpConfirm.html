@@ -1,0 +1,49 @@
+<template>
+    <section
+        class="slds-backdrop slds-modal slds-fade-in-open" onkeydown={handleKeydown} tabindex="-1" role="dialog">
+        <div class="slds-modal__container" style="max-width: 400px;">
+            <div class="slds-is-relative slds-modal__content slds-p-around_large"
+                style="border-radius: 1rem;" id="modal-content-id-1">
+                <template if:true={showSpinner}>
+                    <c-ccp-spinner></c-ccp-spinner>
+                </template>
+                <div class="slds-is-relative slds-text-heading_small" style="text-align: center; font-weight: 600">
+                    <div>{title}</div>
+                    <lightning-button-icon
+                        icon-name="utility:close"
+                        class="slds-is-absolute" style="top: -0.25rem; right: 0"
+                        variant="bare" size="medium"
+                        alternative-text="Close" title="Close"
+                        onclick={cancel}></lightning-button-icon>
+                </div>
+                <div if:false={isReject} class="slds-p-vertical_large" style="text-align: center">{description}</div>
+                <div if:true={isReject} class="slds-p-vertical_large" style="width: 70%; margin: auto">
+                    <lightning-textarea
+                        data-name="reason"
+                        variant="label-hidden" label="Reason"
+                        placeholder="Could you please give us reason?"
+                        value={reason}
+                        onchange={updateReason}
+                        required>
+                    </lightning-textarea>
+                </div>
+                <div class="slds-grid slds-grid_align-center" style="gap: 0.5rem;">
+                    <template if:false={isReject}>
+                        <lightning-button class="slds-col" label="Cancel"
+                            onclick={cancel}></lightning-button>
+                        <lightning-button class="slds-col" label={noLabel} variant="destructive-text"
+                            onclick={no}></lightning-button>
+                        <lightning-button class="slds-col" label={yesLabel} variant="brand"
+                            onclick={yes}></lightning-button>
+                    </template>
+                    <template if:true={isReject}>
+                        <lightning-button class="slds-col" label='Back'
+                            onclick={back}></lightning-button>
+                        <lightning-button class="slds-col" label='Save' variant="brand"
+                            onclick={sendReason} disabled={isSaveReasonDisabled}></lightning-button>
+                    </template>
+                </div>
+            </div>
+        </div>
+    </section>
+</template>

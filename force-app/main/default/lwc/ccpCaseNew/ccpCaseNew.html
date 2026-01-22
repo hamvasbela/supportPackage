@@ -1,0 +1,104 @@
+<template>
+    <section
+        class="slds-backdrop slds-modal slds-fade-in-open" onkeydown={handleKeydown} tabindex="-1" role="dialog">
+        <div class="slds-modal__container" style="max-width: 900px; width: 90%;">
+            <div class="slds-is-relative slds-modal__content slds-p-around_large"
+                style="border-radius: 1rem; background: var(--color-bg-card);" id="modal-content-id-1">
+                <template if:true={showSpinner}>
+                    <c-ccp-spinner></c-ccp-spinner>
+                </template>
+                
+                <div class="slds-grid slds-gutters">
+                    <!-- Left Column: New Case Form -->
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                        <div class="slds-is-relative slds-text-heading_small slds-m-bottom_medium" style="font-weight: 600">
+                            <div>Create New Case</div>
+                            <lightning-button-icon
+                                icon-name="utility:close"
+                                class="slds-is-absolute slds-hide_medium" style="top: -0.25rem; right: 0"
+                                variant="bare" size="medium"
+                                alternative-text="Close" title="Close"
+                                onclick={cancel}></lightning-button-icon>
+                        </div>
+                        <div class="slds-grid slds-grid_vertical" style="gap: 0.75rem;">
+                            <div class="slds-col">
+                                <lightning-input data-name="subject"
+                                    variant="label-hidden" label="Subject"
+                                    value={ncase.subject}
+                                    placeholder="Briefly describe the issue..."
+                                    onchange={changeInp}
+                                    disabled={isDisabled}
+                                    required>
+                                </lightning-input>
+                            </div>
+                            <div class="slds-col">
+                                <lightning-textarea data-name="description"
+                                    variant="label-hidden" label="Description"
+                                    value={ncase.description}
+                                    placeholder="Detailed description here..."
+                                    onchange={changeInp}
+                                    disabled={isDisabled}
+                                    required>
+                                </lightning-textarea>
+                            </div>
+                            <!-- ... Rest of form ... -->
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Suggested Knowledge (Phase 2) -->
+                    <div class="slds-col slds-size_1-of-2 slds-show_medium slds-border_left" style="border-color: rgba(255,255,255,0.05);">
+                        <div class="slds-p-left_medium">
+                            <div class="slds-text-heading_small slds-m-bottom_medium" style="font-weight: 600; color: var(--color-brand-primary);">
+                                <lightning-icon icon-name="utility:favorite" size="x-small" variant="inverse" class="slds-m-right_x-small"></lightning-icon>
+                                Suggested Articles
+                            </div>
+                            
+                            <template if:true={suggestedArticles.length}>
+                                <div class="cust-scrollbar" style="max-height: 400px; overflow-y: auto;">
+                                    <template for:each={suggestedArticles} for:item="article">
+                                        <div key={article.id} class="slds-p-around_small slds-m-bottom_small" 
+                                             style="background: rgba(255,255,255,0.03); border-radius: 0.5rem; cursor: pointer;">
+                                            <div class="text-brand slds-m-bottom_xx-small" style="font-weight: 600;">{article.title}</div>
+                                            <div class="text-subtext slds-text-body_small slds-line-clamp_2">{article.snippet}</div>
+                                        </div>
+                                    </template>
+                                </div>
+                            </template>
+                            <template if:false={suggestedArticles.length}>
+                                <div class="slds-p-around_large slds-text-align_center text-subtext">
+                                    <lightning-icon icon-name="utility:info" size="large" variant="inverse" style="opacity: 0.2;"></lightning-icon>
+                                    <p class="slds-m-top_medium">Enter a subject to see relevant articles.</p>
+                                </div>
+                            </template>
+                        </div>
+                    </div>
+                </div>
+
+                <div
+                    class="slds-grid slds-grid_align-spread slds-p-top_large slds-m-top_large slds-border_top" style="border-color: rgba(255,255,255,0.05);">
+                    <div class="slds-col">
+                        <lightning-button-icon
+                            icon-name="utility:close"
+                            variant="border-filled" size="medium"
+                            alternative-text="Close" title="Close"
+                            onclick={cancel} class="slds-show_medium"></lightning-button-icon>
+                    </div>
+                    <div class="slds-col slds-grid" style="gap: 0.5rem;">
+                         <lightning-button label="Cancel" onclick={cancel} class="slds-hide_medium"></lightning-button>
+                         <lightning-button label="Save & New" onclick={saveNNew} disabled={isSaveDisabled}></lightning-button>
+                         <lightning-button label="Save" variant="brand" onclick={save} disabled={isSaveDisabled}></lightning-button>
+                    </div>
+                </div>
+            </div>
+        </div>
+                <div class="slds-grid slds-grid_align-spread"
+                    style="text-decoration:none; font-weight: 500;">
+                    <a class="slds-col" href="javascript:void(0)" onclick={renew}>Renew Contract</a>
+                    <div class="slds-col slds-text-body_small">Powered by <a
+                            href="https://crosscloudpartners.com">Cross Cloud Partners</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</template>

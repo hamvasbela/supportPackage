@@ -1,0 +1,101 @@
+<template>
+    <template if:true={showSpinner}>
+        <lightning-spinner class="spins" size="medium"></lightning-spinner>
+    </template>
+
+    <lightning-card title="CCP Case Submission" icon-name="custom:custom14">
+        <br />
+        <div style="margin-left: 6%" if:true={error}>
+            <lightning-badge label={error}
+                style="color: red;"></lightning-badge>
+        </div>
+        <div
+            class="slds-grid slds-wrap slds-grid_vertical slds-grid_vertical-align-center slds-p-horizontal_x-large">
+            <div class="slds-col slds-size_1-of-1 container-fluid">
+                <div class="form-group">
+                    <lightning-input data-name="subject" name="subject"
+                        label="Subject" type="text"
+                        value={caseModel.subject} onchange={handleOnChange}>
+                    </lightning-input>
+                </div>
+                <div class="form-group slds-m-top_medium">
+                    <lightning-textarea data-name="description"
+                        name="description" label="Description"
+                        value={caseModel.description} onchange={handleOnChange}>
+                    </lightning-textarea>
+                </div>
+                <div class="form-group slds-m-top_medium">
+                    <lightning-combobox data-name="caseType" name="caseType"
+                        label="What type of case is it?"
+                        value={caseModel.caseType} placeholder="Select"
+                        options={caseTypeOptions}
+                        onchange={handleOnChange}>
+                    </lightning-combobox>
+                </div>
+                <div class="form-group slds-m-top_medium">
+                    <lightning-combobox data-name="priority" name="priority"
+                        label="Priority" value={caseModel.priority}
+                        placeholder="Select" options={priorityOptions}
+                        onchange={handleOnChange}>
+                    </lightning-combobox>
+                </div>
+
+                <div class="form-group slds-m-top_medium">
+                    <lightning-input data-name="attachedFile" type="file"
+                        label="Attachment" accept={acceptedFormats}
+                        onchange={handleFileUploadChange} multiple>
+                    </lightning-input>
+                </div>
+                <template if:true={hasFiles}>
+                    <div class="form-group slds-m-top_medium">
+                        <p>Your files are:</p><br>
+                        <div class="slds-text-align_right">
+                            <lightning-button-icon icon-name="utility:delete"
+                                size="large" variant="bare"
+                                alternative-text="Delete"
+                                class="slds-m-right_medium" title="Delete"
+                                onclick={handleFileDelete}>
+                            </lightning-button-icon>
+                        </div>
+                        <template for:each={caseModel.files} for:item="file">
+                            <div key={file.title}
+                                class="slds-box  slds-var-m-top_xx-small slds-einstein-header slds-box_xx-small">
+                                <p class="slds-var-p-horizontal_small">
+                                    <span
+                                        style="font-weight: 500; font-size: 16px; ">{file.title}
+                                        &nbsp; ({file.size}
+                                        &nbsp;KB)</span>
+                                </p>
+                            </div>
+                        </template>
+                    </div>
+                </template>
+            </div>
+            <br />
+            <div class="slds-col slds-m-top_large">
+                <!-- if:false={isInvalidContract}  -->
+                <button
+                    class="slds-button slds-button_brand slds-p-horizontal_x-large slds-p-vertical_xx-small submit-button"
+                    title="Submit Case"
+                    onclick={handleSave}
+                    style="font-size: 1rem; border-radius: 0.5rem;">Submit
+                    Case</button>
+            </div>
+            <div class="slds-col slds-m-top_small">
+                <!-- if:true={isInvalidContract} -->
+                <button
+                    class="slds-button slds-p-horizontal_medium renew-button"
+                    title="Renew Contract"
+                    onclick={handleRenewContract}
+                    style="font-size: 1rem; border-radius: 0.5rem;">Purchase
+                    Hours</button>
+            </div>
+        </div>
+        <footer class="slds-card__footer ">
+            <p>@Powered by <a href="https://crosscloudpartners.com"><span
+                        style="font-weight: 500;">Cross Cloud
+                        Partners</span></a></p>
+        </footer>
+    </lightning-card>
+
+</template>

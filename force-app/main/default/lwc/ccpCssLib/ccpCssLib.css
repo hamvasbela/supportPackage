@@ -1,0 +1,102 @@
+:host {
+  /* Commented out Dark Mode Color Palette
+  --color-bg-body: #131525;
+  --color-bg-card: #1E2139;
+  --color-bg-card-hover: #262a45;
+  --color-brand-primary: #3B82F6;
+  --color-brand-gradient-start: #6366F1;
+  --color-brand-gradient-end: #3B82F6;
+  --color-text-primary: #FFFFFF;
+  --color-text-secondary: #94A3B8;
+  --color-text-brand: #62CDFF;
+  */
+
+  /* Light Mode Color Palette - SLDS Light Blue */
+  /* --color-bg-body: #F3F3F3;
+  --color-bg-card: #FFFFFF;
+  --color-bg-card-hover: #F8FAFC; */
+
+  --color-bg-body: #fdfdfd;
+  --color-bg-card: var(--slds-g-color-palette-neutral-100);
+  --color-bg-card-hover: var(--slds-g-color-palette-neutral-95);
+
+  --color-brand-primary: #0176d3; /* SLDS Standard Blue */
+  --color-brand-primary-hover: #a2cef1; /* SLDS Standard Blue */
+  --color-brand-gradient-start: #0176d3;
+  --color-brand-gradient-end: #00a1e0;
+
+  --color-text-primary: #080707;
+  --color-text-secondary: #444444;
+  --color-text-brand: #0176d3;
+
+  --color-success: #2e844a;
+  --color-warning: #b78103;
+  --color-danger: #ea001e;
+
+  --bor-radius: 1rem;
+  --bor-radius-sm: 0.5rem;
+
+  --card-shadow: 0 2px 2px 0 rgba(0, 0, 0, 0.1);
+
+  /* Mapping to existing usages / Overrides */
+  --lwc-brandAccessible: var(--color-brand-primary);
+  --lwc-brandAccessibleActive: #014486;
+  --lwc-brandPrimary: var(--color-brand-primary);
+
+  /* SLDS overrides approximate mapping */
+  --slds-g-color-brand-base-100: #0176d3;
+  --slds-g-color-brand-base-60: var(--color-brand-primary);
+  --slds-g-color-brand-base-50: #0176d3;
+
+  --slds-c-input-radius-border: var(--bor-radius);
+  --slds-c-textarea-radius-border: var(--bor-radius);
+  --slds-c-button-radius-border: var(--bor-radius);
+  --lwc-borderRadiusMedium: var(--bor-radius);
+  --lwc-buttonBorderRadius: var(--bor-radius);
+  --slds-c-textarea-sizing-min-height: 70px;
+  --slds-c-input-color-border: #dddbda;
+  --slds-c-textarea-color-border: #dddbda;
+  --slds-c-input-color-background: var(--color-bg-card);
+}
+
+/* New Utilities */
+.main-layout-container {
+  background-color: var(--color-bg-body);
+  min-height: 80vh;
+  color: var(--color-text-primary);
+}
+
+.app-card {
+  background-color: var(--color-bg-card);
+  border-radius: var(--bor-radius);
+  padding: 1rem;
+  /* box-shadow: var(--card-shadow); */
+  transition: transform 0.2s ease;
+  border: 1px solid #dddbda;
+}
+
+.text-header-lg {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+.text-subtext {
+  font-size: 0.875rem;
+  color: var(--color-text-secondary);
+}
+
+.cust-scrollbar {
+  overflow-y: scroll;
+}
+.cust-scrollbar::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.cust-scrollbar::-webkit-scrollbar-track {
+  background: #f3f3f3;
+}
+.cust-scrollbar::-webkit-scrollbar-thumb {
+  border-radius: 4px;
+  background: #cccccc;
+}

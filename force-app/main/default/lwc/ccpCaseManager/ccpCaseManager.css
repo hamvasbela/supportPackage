@@ -1,0 +1,50 @@
+.search-bar-top {
+    width: 100%;
+}
+
+/* Filter Panel Animation */
+.filter-panel {
+  max-height: 0;
+  overflow: hidden;
+  transition: all 0.3s ease-out;
+  background: #f8fbfe; /* Very light blue background for the panel */
+  border-radius: 1rem;
+  margin-bottom: 0;
+  border: 1px solid transparent;
+}
+
+.filter-panel.is-expanded {
+  max-height: 300px; /* Increased to accommodate dropdowns */
+  overflow: visible; /* Allow combobox dropdowns to be visible */
+  margin-bottom: 1rem;
+  border-color: #e2eaf3;
+  z-index: 10;
+  position: relative;
+}
+
+/* Custom styles for badges */
+.badge-blue {
+  background-color: #e0eeff;
+  color: #014486;
+  border: 1px solid #b0d7ff;
+}
+.badge-purple {
+  background-color: #f2eeff;
+  color: #5a3ec8;
+  border: 1px solid #d9cfff;
+}
+.badge-teal {
+  background-color: #e6f8f6;
+  color: #00847e;
+  border: 1px solid #b0ebe5;
+}
+.badge-orange {
+  background-color: #fff2e0;
+  color: #8a5000;
+  border: 1px solid #ffddb0;
+}
+.badge-gray {
+  background-color: #f3f3f3;
+  color: #444444;
+  border: 1px solid #dddddd;
+}

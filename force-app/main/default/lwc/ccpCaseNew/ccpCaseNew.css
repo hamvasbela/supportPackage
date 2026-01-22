@@ -1,0 +1,10 @@
+@import "c/ccpCssLib";
+
+.inp__file .slds-file-selector__dropzone,
+.inp__file .slds-file-selector__dropzone {
+  border-color: #dddbda;
+}
+
+.inp__file .slds-file-selector__dropzone {
+  border-radius: 0.6rem;
+}

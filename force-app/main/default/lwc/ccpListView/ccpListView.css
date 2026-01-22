@@ -1,0 +1,91 @@
+@import "c/ccpCssLib";
+
+.table-container {
+    flex-grow: 1;
+    overflow-y: auto;
+}
+
+.custom-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 0.5rem; /* Space between rows */
+}
+
+.custom-table th {
+    text-align: left;
+    padding: 1rem;
+    color: var(--color-text-secondary);
+    font-weight: 500;
+    font-size: 0.875rem;
+    cursor: pointer;
+    user-select: none;
+}
+.custom-table th:hover {
+    color: var(--color-text-primary);
+}
+
+.table-row {
+    background-color: var(--color-bg-body); /* Slightly darker/lighter than card */
+    transition: transform 0.2s;
+}
+
+.table-row:hover {
+    transform: scale(1.002);
+    /* box-shadow: var(--card-shadow); */
+}
+
+.custom-table td {
+    padding: 1rem;
+    color: var(--color-text-primary);
+    font-size: 0.95rem;
+    border-top: 1px solid transparent;
+    border-bottom: 1px solid transparent;
+}
+.custom-table td:first-child {
+    border-top-left-radius: var(--bor-radius-sm);
+    border-bottom-left-radius: var(--bor-radius-sm);
+}
+.custom-table td:last-child {
+    border-top-right-radius: var(--bor-radius-sm);
+    border-bottom-right-radius: var(--bor-radius-sm);
+}
+
+.text-brand {
+    color: var(--color-brand-primary);
+    font-weight: 600;
+}
+
+/* Status Badges */
+.status-badge {
+    padding: 0.25rem 0.75rem;
+    border-radius: 2rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.status-new {
+    background-color: #E0F2FE;
+    color: #0369A1;
+}
+
+.status-progress {
+    background-color: #FEF3C7;
+    color: #92400E;
+}
+
+.status-closed {
+    background-color: #DCFCE7;
+    color: #166534;
+}
+
+.status-waiting {
+    background-color: #FEE2E2;
+    color: #991B1B;
+}
+
+.status-default {
+    background-color: #F1F5F9;
+    color: #475569;
+}

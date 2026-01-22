@@ -1,0 +1,59 @@
+@import "c/ccpCssLib";
+
+.case {
+  cursor: pointer;
+  transition: all ease 300ms;
+  transform-origin: -2% -2%;
+  background-color: var(--slds-g-color-palette-neutral-100); /* Popped out from column */
+  padding: 1rem; /* Added padding here instead of rely on HTML container if needed, but existing HTML likely handles it well. */
+  color: var(--color-text-primary);
+  border: 1px solid #dddbda;
+}
+
+.case:hover {
+  transform: scale(1.007);
+  z-index: 10;
+  background-color: var(--slds-g-color-palette-neutral-95); /* Slightly lighter than hover */
+}
+
+/* Status Borders - Mapping to new palette if possible */
+.case--new {
+  border-left: 0.5rem solid var(--color-brand-primary);
+}
+.case--planned {
+  border-left: 0.5rem solid var(--color-warning);
+}
+.case--inProgress,
+.case--hold {
+  border-left: 0.5rem solid var(--color-warning);
+}
+.case--ready {
+  border-left: 0.5rem solid var(--color-brand-gradient-start);
+}
+.case--accepted,
+.case--done {
+  border-left: 0.5rem solid var(--color-success);
+}
+.case--notRequired,
+.case--notSupported,
+.case--rejected {
+  border-left: 0.5rem solid var(--color-text-secondary);
+}
+
+/* Priority Colors */
+.case__prior--high {
+  color: var(--color-danger);
+}
+.case__prior--medium {
+  color: var(--color-warning);
+}
+.case__prior--low {
+  color: var(--color-success);
+}
+
+.case--approve:hover {
+  --slds-c-icon-color-foreground-default: var(--slds-g-color-palette-green-60);
+}
+.case--accept:hover {
+  --slds-c-icon-color-foreground-default: var(--slds-g-color-palette-indigo-60);
+}
